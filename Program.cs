@@ -1,12 +1,10 @@
 using FixIt_Backend.Data.Models.Custom;
 using FixIt_Backend.Data.Models.Database;
 using FixIt_Backend.Data.Repositories.Auth;
-using FixIt_Backend.Data.Repositories.Report;
 using FixIt_Backend.Data.Repositories.UserRepo;
 using FixIt_Backend.Data.Services.Auth;
 using FixIt_Backend.Data.Services.JWT;
-using FixIt_Backend.Data.Services.Lookup;
-using FixIt_Backend.Data.Services.Reports;
+
 using FixIt_Backend.Data.UnitOfWork;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -26,17 +24,16 @@ builder.Services.AddDbContextFactory<FixItContext>(opt =>
 
 // Add services to the container.
 
-builder.Services.AddControllersWithViews();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
-builder.Services.AddTransient<PrijavaRepository>();
 builder.Services.AddScoped<LocalAuthService>();
 builder.Services.AddTransient<JWTService>();
-builder.Services.AddTransient<PrijavaService>();
+
+builder.Services.AddControllers();
 
 var jwt = builder.Configuration.GetSection("JWT").Get<JWTModel>();
 
