@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace FixIt_Backend.Data.Models;
+namespace FixIt_Backend.Data.Models.Database;
 
 public partial class UserPrijava
 {
@@ -15,7 +15,7 @@ public partial class UserPrijava
 
     public bool IsRepairer { get; set; }
 
-    public virtual Prijava Prijava { get; set; } = null!;
+    public virtual Report Prijava { get; set; } = null!;
 
     public virtual User User { get; set; } = null!;
 }

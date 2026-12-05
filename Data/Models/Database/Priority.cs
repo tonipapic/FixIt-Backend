@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace FixIt_Backend.Data.Models;
+namespace FixIt_Backend.Data.Models.Database;
 
-public partial class Prioritet
+public partial class Priority
 {
     public int Id { get; set; }
 
@@ -11,5 +11,5 @@ public partial class Prioritet
 
     public int Weight { get; set; }
 
-    public virtual ICollection<Prijava> Prijavas { get; set; } = new List<Prijava>();
+    public virtual ICollection<Report> Reports { get; set; } = new List<Report>();
 }

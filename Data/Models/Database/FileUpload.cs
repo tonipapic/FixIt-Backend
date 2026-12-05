@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace FixIt_Backend.Data.Models;
+namespace FixIt_Backend.Data.Models.Database;
 
 public partial class FileUpload
 {
@@ -15,5 +15,5 @@ public partial class FileUpload
 
     public DateTime Uploaded { get; set; }
 
-    public virtual ICollection<PrijavaFileUpload> PrijavaFileUploads { get; set; } = new List<PrijavaFileUpload>();
+    public virtual ICollection<ReportFileUpload> ReportFileUploads { get; set; } = new List<ReportFileUpload>();
 }
