@@ -2,6 +2,7 @@
 using FixIt_Backend.Data.Models.Database;
 using FixIt_Backend.Data.Repositories.Auth;
 using FixIt_Backend.Data.Repositories.UserRepo;
+using FixIt_Backend.Data.Services.JWT;
 using FixIt_Backend.Data.UnitOfWork;
 using FixIt_Backend.Extensions.Exceptions;
 using FixItShared.Data.DTOs.Requests.Auth;
@@ -9,9 +10,8 @@ using FixItShared.Data.DTOs.Responses;
 using FixItShared.Data.Enum;
 using Microsoft.AspNetCore.Identity;
 using System.Security.Cryptography;
-using System.Web.Helpers;
 
-namespace FixIt_Backend.Data.Services
+namespace FixIt_Backend.Data.Services.Auth
 {
     public class LocalAuthService
     {

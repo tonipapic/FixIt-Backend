@@ -5,7 +5,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace FixIt_Backend.Data.Services
+namespace FixIt_Backend.Data.Services.JWT
 {
     public class JWTService
     {

@@ -1,5 +1,5 @@
 ﻿using FixIt_Backend.Data.Models.Database;
-using FixIt_Backend.Data.Services;
+using FixIt_Backend.Data.Services.Auth;
 using FixIt_Backend.Extensions.Exceptions;
 using FixItShared.Data.DTOs.Requests.Auth;
 using FixItShared.Data.DTOs.Responses;
