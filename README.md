@@ -3,7 +3,7 @@
 Centralized **ASP.NET Core Web API** for the **FixIt** Field Service & Infrastructure Management System. It serves as the single source of truth, handling business logic, JWT authentication, file uploads, and database operations for both the Blazor web portal and the Android mobile client.
 
 ### Related Repositories
-* **Web Portal (Blazor):** [FixIt-Web]()
+* **Web Portal (Blazor):** [FixIt-Web](https://github.com/tonipapic/FixIt-Frontend-Web)
 * **Mobile Client (Android - Java):** [FixIt-Android]()
 
 ---
