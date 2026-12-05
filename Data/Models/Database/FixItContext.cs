@@ -15,15 +15,15 @@ public partial class FixItContext : DbContext
     {
     }
 
+    public virtual DbSet<Category> Categories { get; set; }
+
     public virtual DbSet<FileUpload> FileUploads { get; set; }
 
-    public virtual DbSet<Kategorija> Kategorijas { get; set; }
+    public virtual DbSet<Priority> Priorities { get; set; }
 
-    public virtual DbSet<Prijava> Prijavas { get; set; }
+    public virtual DbSet<Report> Reports { get; set; }
 
-    public virtual DbSet<PrijavaFileUpload> PrijavaFileUploads { get; set; }
-
-    public virtual DbSet<Prioritet> Prioritets { get; set; }
+    public virtual DbSet<ReportFileUpload> ReportFileUploads { get; set; }
 
     public virtual DbSet<Role> Roles { get; set; }
 
@@ -42,6 +42,18 @@ public partial class FixItContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Category>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__Kategori__3214EC073D91ADC9");
+
+            entity.ToTable("Category");
+
+            entity.HasIndex(e => e.Name, "UQ__Kategori__737584F6EF2BFC70").IsUnique();
+
+            entity.Property(e => e.CategoryType).HasMaxLength(100);
+            entity.Property(e => e.Name).HasMaxLength(75);
+        });
+
         modelBuilder.Entity<FileUpload>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__FileUplo__3214EC07255FCC7A");
@@ -53,68 +65,56 @@ public partial class FixItContext : DbContext
             entity.Property(e => e.Uploaded).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<Kategorija>(entity =>
+        modelBuilder.Entity<Priority>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Kategori__3214EC073D91ADC9");
+            entity.HasKey(e => e.Id).HasName("PK__Priorite__3214EC0732C9D483");
 
-            entity.ToTable("Kategorija");
-
-            entity.HasIndex(e => e.Name, "UQ__Kategori__737584F6EF2BFC70").IsUnique();
+            entity.ToTable("Priority");
 
             entity.Property(e => e.Name).HasMaxLength(75);
-            entity.Property(e => e.TipKategorije).HasMaxLength(100);
         });
 
-        modelBuilder.Entity<Prijava>(entity =>
+        modelBuilder.Entity<Report>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__Prijava__3214EC07BFC689AA");
 
-            entity.ToTable("Prijava");
+            entity.ToTable("Report");
 
-            entity.Property(e => e.DatumPopravka).HasColumnType("datetime");
-            entity.Property(e => e.DatumPrijave).HasColumnType("datetime");
-            entity.Property(e => e.Naslov).HasMaxLength(100);
+            entity.Property(e => e.CreatedDateTime).HasColumnType("datetime");
+            entity.Property(e => e.Name).HasMaxLength(100);
+            entity.Property(e => e.RepairedDateTime).HasColumnType("datetime");
 
-            entity.HasOne(d => d.Kategorija).WithMany(p => p.Prijavas)
-                .HasForeignKey(d => d.KategorijaId)
+            entity.HasOne(d => d.Category).WithMany(p => p.Reports)
+                .HasForeignKey(d => d.CategoryId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK__Prijava__Kategor__68487DD7");
 
-            entity.HasOne(d => d.Prioritet).WithMany(p => p.Prijavas)
-                .HasForeignKey(d => d.PrioritetId)
+            entity.HasOne(d => d.Priority).WithMany(p => p.Reports)
+                .HasForeignKey(d => d.PriorityId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK__Prijava__Priorit__693CA210");
 
-            entity.HasOne(d => d.Status).WithMany(p => p.Prijavas)
+            entity.HasOne(d => d.Status).WithMany(p => p.Reports)
                 .HasForeignKey(d => d.StatusId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK__Prijava__StatusI__6754599E");
         });
 
-        modelBuilder.Entity<PrijavaFileUpload>(entity =>
+        modelBuilder.Entity<ReportFileUpload>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK__PrijavaF__3214EC074D10F406");
 
-            entity.ToTable("PrijavaFileUpload");
+            entity.ToTable("ReportFileUpload");
 
-            entity.HasOne(d => d.FileUpload).WithMany(p => p.PrijavaFileUploads)
+            entity.HasOne(d => d.FileUpload).WithMany(p => p.ReportFileUploads)
                 .HasForeignKey(d => d.FileUploadId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK__PrijavaFi__FileU__6D0D32F4");
 
-            entity.HasOne(d => d.Prijava).WithMany(p => p.PrijavaFileUploads)
-                .HasForeignKey(d => d.PrijavaId)
+            entity.HasOne(d => d.Report).WithMany(p => p.ReportFileUploads)
+                .HasForeignKey(d => d.ReportId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK__PrijavaFi__Prija__6C190EBB");
-        });
-
-        modelBuilder.Entity<Prioritet>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PK__Priorite__3214EC0732C9D483");
-
-            entity.ToTable("Prioritet");
-
-            entity.Property(e => e.Name).HasMaxLength(75);
         });
 
         modelBuilder.Entity<Role>(entity =>

@@ -15,5 +15,5 @@ public partial class FileUpload
 
     public DateTime Uploaded { get; set; }
 
-    public virtual ICollection<PrijavaFileUpload> PrijavaFileUploads { get; set; } = new List<PrijavaFileUpload>();
+    public virtual ICollection<ReportFileUpload> ReportFileUploads { get; set; } = new List<ReportFileUpload>();
 }

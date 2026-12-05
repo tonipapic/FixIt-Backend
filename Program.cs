@@ -3,7 +3,10 @@ using FixIt_Backend.Data.Models.Database;
 using FixIt_Backend.Data.Repositories.Auth;
 using FixIt_Backend.Data.Repositories.Report;
 using FixIt_Backend.Data.Repositories.UserRepo;
-using FixIt_Backend.Data.Services;
+using FixIt_Backend.Data.Services.Auth;
+using FixIt_Backend.Data.Services.JWT;
+using FixIt_Backend.Data.Services.Lookup;
+using FixIt_Backend.Data.Services.Reports;
 using FixIt_Backend.Data.UnitOfWork;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -17,7 +20,8 @@ var connectionString = builder.Configuration.GetConnectionString("FixIt") ?? thr
 
 builder.Services.AddDbContextFactory<FixItContext>(opt => 
                     opt.UseSqlServer(connectionString)
-                        .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
+                        .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking),
+                        ServiceLifetime.Scoped
                );
 
 // Add services to the container.
